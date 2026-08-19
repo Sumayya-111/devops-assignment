@@ -1,0 +1,8 @@
+langchain
+langchain-groq
+fastapi
+sqlalchemy
+python-dotenv
+uvicorn
+psycopg2-binary
+pydantic-settings

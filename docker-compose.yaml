@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppass
+      POSTGRES_DB: appdb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    image: sumayyashahid/reactfastapi-backend:v1
+    environment:
+      DATABASE_URL: postgresql://appuser:apppass@db:5432/appdb
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    image: sumayyashahid/reactfastapi-frontend:v1
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React-basics</title>
+</head>
+<body>
+    <div class = "js-container"></div>
+    <script src="https://unpkg.com/supersimpledev@3.2.1/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+
+    <script type="text/babel">
+        function ToDoList(){
+            const [inputText,setInputText] = React.useState("");
+            const [items,setItems]= React.useState([]);
+            function setInput(event){
+                setInputText(event.target.value)
+            }
+            function addItem(){
+                if(inputText === "") return;
+                setItems([
+                    ...items,
+                    inputText
+            ]);
+            setInputText("");}
+            return(
+                <>
+                <input size="30" value={inputText} onChange={setInput}/>
+                <button onClick={addItem}>Add to list</button>
+                {items.map((item, index) => {
+                    return <p key={index}>{item}</p>;
+                })}
+                </>
+            );
+        }
+
+        function Typing(){
+            const [currentState, updateCurrentState]=React.useState("");
+            function update(event){
+                updateCurrentState(event.target.value)
+            }
+            return(
+                <>
+                <input value={currentState} onChange={update}/>
+                <p>Hello {currentState}</p>
+                </>
+            );
+        }
+
+        function Profile({name,age,city}){
+            const price = 390;
+            const fruits = ["apple","mango","orange"]
+            return(
+                <>
+                <p>Name:{name}</p>
+                <p>Age: {age}</p>
+                <p>City:{city}</p>
+                <p>Price: {price}</p>
+                {fruits.map((fruit,index)=>{
+                    return <p key={index}>{fruit}</p>
+                })}
+                
+                </>
+            );
+        }
+
+        function TempretureConverter(){
+            const [tempreture,setTempreture] = React.useState("");
+            function updateTempreture(event){
+                setTempreture(
+                    event.target.value
+                );
+            }
+            const fahrenheit = tempreture === "" ? "" : (tempreture * 9/5 + 32);
+            
+            return(
+                <>
+                <input value={tempreture} placeholder="Add tempreture in Celsius:" onChange={updateTempreture} size="30"/>
+                <p>fahrenheit = {fahrenheit}</p>
+                </>
+            );
+        }
+
+    function PasswordChecker(){
+        const [inputText,updateInputText] = React.useState("");
+        function writeInput(event){
+            updateInputText(event.target.value)
+        
+        }
+        function checkPassword(){
+            if(inputText.length == 0){return ""}
+            if(inputText.length < 6){return "Too short"}
+            
+            
+        
+        }
+        return(
+            <>
+            <input placeholder="Password:" onChange={writeInput} />
+            <p>{checkPassword()}</p>
+            </>
+            
+        );
+    }
+
+    function Quiz(){
+    const answers = ["Karachi","Islamabad","Multan","Sukkar","Hyderabad","Lahore"];
+    const [currentAnswer, setAnswer] = React.useState("");
+    const [result, setResult] = React.useState("");
+
+    function checkAnswer(city){
+        setAnswer(city);
+        if(city === "Islamabad"){
+            setResult("Correct!");
+        } else {
+            setResult("Wrong!");
+        }
+    }
+
+    return(
+        <>
+            <p>What is the capital of Pakistan?</p>
+            {answers.map((city)=>{
+                return(
+                    <button onClick={() => checkAnswer(city)} key={city}>
+                        {city}
+                    </button>
+                );
+            })}
+            <p>{result}</p>
+        </>
+    );
+}
+    
+       function App(){
+        return(
+            <>
+            <Quiz/>
+            </>
+       );
+       }
+       const container = document.querySelector('.js-container')
+       ReactDOM.createRoot(container).render(<App/>)
+    </script>
+</body>
+</html>
